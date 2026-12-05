@@ -38,8 +38,14 @@ For each question, write two or three sentences in your own words, with one real
 1.
 2.
 3.
-4.
+4.When the Gemini API call fails, FinnacleDesk retries up to 3 times,
+waiting 1 second and then 2 seconds between attempts.
+If all attempts fail, it raises GeminiAPIError, which the handler
+converts into a friendly error message.
 5.
 6.
-7.
+7.The cost depends on the input and output tokens used.
+My first test used 44 input tokens and 37 output tokens,
+and took 1.47 seconds. The actual token usage is obtained
+from Gemini's usage_metadata and the cost is tracked in LangSmith.
 8.
