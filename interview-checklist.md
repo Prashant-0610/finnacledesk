@@ -38,7 +38,7 @@ For each question, write two or three sentences in your own words, with one real
 1.
 2.
 3.
-4.When the Gemini API call fails, FinnacleDesk retries up to 3 times,
+4.When the Gemini API call fails, FinnacleDesk tries up to 3 attempts,
 waiting 1 second and then 2 seconds between attempts.
 If all attempts fail, it raises GeminiAPIError, which the handler
 converts into a friendly error message.
