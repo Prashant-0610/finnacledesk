@@ -95,3 +95,9 @@ When a user asks a question, handler.py calls search(question) which embeds the 
 
 **Future enhancement suggestion:**
 Consider adding passage relevance threshold (e.g., only show citations with score ≥0.5) to reduce low-quality matches, or implement hybrid search combining keyword and semantic matching for better precision on specific rule IDs.
+
+
+## Finish - Commit Complete, 2026-12-05T17:17:55Z
+**Student said:** "Finish with the module 2"
+**Done:** Committed with message "Module 2: RAG over the handbook". 9 files changed, 636 insertions. Working directory clean.
+**Decision:** Module 2 complete.
