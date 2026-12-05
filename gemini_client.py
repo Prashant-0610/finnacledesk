@@ -49,4 +49,50 @@ def call_gemini(message_text: str, system_instruction: str) -> dict:
       usage_metadata (prompt_token_count, candidates_token_count, total_token_count);
     - duration: the seconds the call took, including any retries.
     """
-    raise NotImplementedError("Module 1: fill in call_gemini()")
+    # Step 1: Record start time to measure total duration
+    start_time = time.time()
+    
+    # Steps 2-6: Define inner function with retry decorator that makes the API call
+    @retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=1, min=1, max=4))
+    def _make_call():
+        # Step 4: Create the Gemini client with API key from environment
+        client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+        
+        # Step 5: Call the API with model, message, and system instruction
+        response = client.models.generate_content(
+            model=MODEL_NAME,
+            contents=message_text,
+            config=types.GenerateContentConfig(system_instruction=system_instruction)
+        )
+        
+        # Step 6: Return the response object for processing outside retry wrapper
+        return response
+    
+    # Step 7-8: Try to make the call, catching failures after all retries
+    try:
+        response = _make_call()
+    except Exception as e:
+        # Step 8: Raise our custom error after retry exhaustion
+        raise GeminiAPIError(f"Failed to get response from Gemini after 3 attempts: {str(e)}")
+    
+    # Step 9: Extract reply text, defaulting to empty string if missing
+    reply = getattr(response, "text", "")
+    
+    # Step 10: Extract token counts from usage_metadata
+    input_tokens = response.usage_metadata.prompt_token_count
+    output_tokens = response.usage_metadata.candidates_token_count
+    total_tokens = response.usage_metadata.total_token_count
+    
+    # Step 11: Calculate duration
+    duration = time.time() - start_time
+    
+    # Step 12: Build and return the result dict
+    return {
+        "reply": reply,
+        "usage_metadata": {
+            "input_tokens": input_tokens,
+            "output_tokens": output_tokens,
+            "total_tokens": total_tokens
+        },
+        "duration": duration
+    }
