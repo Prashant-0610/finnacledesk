@@ -45,7 +45,7 @@ For each question, write two or three sentences in your own words, with one real
 
 3.
 (Mod3b)The agent cannot access another employee's private claims or make more than four AI calls per request. The guard refuses requests such as "show me e012's claims" before any AI or tool call, while LangGraph enforces the four-call limit to prevent endless loops.
-
+(Mod4)The AI is not allowed to make the final claim approval decision or follow instructions printed on a receipt. Python code checks the claim against FIN-001, FIN-003 and FIN-008, and anything unclear goes to manager review. In the four-ways lab, the AI agent approved a ₹48,000 banquet bill because the receipt said it was pre-approved, while the code-based approach refused it as a duplicate.
 4.
 (Mod1)I implemented retry handling using Tenacity, which retries a failed Gemini API call up to 3 times with increasing wait times of 1, 2 and 4 seconds. If all attempts fail, it raises a GeminiAPIError, which the handler converts into a friendly error message.
 
@@ -53,6 +53,7 @@ For each question, write two or three sentences in your own words, with one real
 
 6.
 (Mod2)I used Chroma as a vector database to store handbook embeddings. Each question is converted into a vector, and cosine distance is used to find the TOP_K closest passages, ranked from best match to lowest match, so Gemini receives relevant handbook information.
+(Mod4)I use a Python set of (vendor, date) pairs to detect duplicate claims.vendor names are normalized by converting them to capitals and removing extra spaces before comparison.The set is built once from earlier claims, making each duplicate check a quick lookup instead of comparing against every previous claim.
 
 7.
 (Mod1)I track the actual prompt, response and total token counts using Gemini's usage_metadata. For my first test answer, the usage was [prompt tokens] input tokens, [response tokens] output tokens, [total tokens] total, and it took [seconds] seconds. These real usage values are sent to LangSmith to track the cost.
