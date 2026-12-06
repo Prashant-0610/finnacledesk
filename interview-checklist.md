@@ -36,16 +36,23 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
 1.
+
 2.FinnacleDesk uses RAG to retrieve the closest Finance handbook passages and provide them to Gemini as context. The found_rule_ids() function ensures that only rule IDs actually retrieved by the search can appear as sources. For example, FIN-099 is not cited if it wasn't found.
-3.
+
+3.The agent is not allowed to access another employee's private expense claims or choose whose claims to retrieve. The get_my_expense_claims tool takes no inputs from the AI model and identifies the employee using the trusted asker_id from the request metadata.t his ensures that the tool returns only the claims belonging to the employee who is asking.
+
 4.When the Gemini API call fails, FinnacleDesk tries up to 3 attempts,
 waiting 1 second and then 2 seconds between attempts.
 If all attempts fail, it raises GeminiAPIError, which the handler
 converts into a friendly error message.
+
 5.
+
 6.FinnacleDesk uses a Chroma vector database to store handbook rule embeddings. It uses cosine distance to find the most similar passages to an employee's question, converts distance into a similarity score, and returns the closest rules first.
+
 7.The cost depends on the input and output tokens used.
 My first test used 44 input tokens and 37 output tokens,
 and took 1.47 seconds. The actual token usage is obtained
 from Gemini's usage_metadata and the cost is tracked in LangSmith.
+
 8.
