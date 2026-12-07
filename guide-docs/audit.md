@@ -242,3 +242,8 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 ## Finish, 2026-12-07T11:07:26Z
 **Done:** Module 5 complete. Implemented four security functions for signed approval links with "first click wins" guarantee. All tests pass, all validation checks pass. Ready for commit.
 **Decision:** Writing Finish entry in audit.md, updating guide-state.md, then staging files and running key check.
+
+## Finish, 2026-12-07T11:09:12Z
+**Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 5: the manager decides"."
+**Done:** Verified guide-state.md and audit.md are up to date. Ran git add -A, key check found no files (exit code 1, no output). Staged files: audit.md, code-generation-plan.md, test-report.md, execution-plan.md, requirement-verification-questions.md, requirements.md, guide-state.md, links.py. Committed with message "Module 5: the manager decides" (commit 50fc198, 8 files changed, 646 insertions).
+**Decision:** Module 5 complete and committed.
