@@ -89,22 +89,23 @@ The system processes receipt images, validates claims against company policy, an
 - **HTML/CSS** - Clean, accessible interface
 
 ## System Architecture
+
 ```mermaid
 flowchart TD
-    A[Employee] --> B[Frontend / CLI]
-    B --> C[LangGraph Agent]
-    C --> D[Gemini LLM]
-    D --> E[MCP Tools]
-    E --> F[Employee Identity Guard]
-    F --> G[Claims Database]
-    C --> H[Handbook RAG]
-    H --> I[Chroma Vector Store]
-    C --> J[Claim Rules Engine]
-    J --> K{Decision}
-    K -->|Approved| L[Claim Approved]
-    K -->|Manager Review| M[HMAC Signed Approval Link]
-    M --> N[Manager]
-    N --> O[Approval / Rejection]
+    A["Employee"] --> B["Frontend / CLI"]
+    B --> C["LangGraph Agent"]
+    C --> D["Gemini LLM"]
+    C --> E["MCP Tools"]
+    E --> F["Employee Identity Guard"]
+    F --> G["Claims Database"]
+    C --> H["Handbook RAG"]
+    H --> I["Chroma Vector Store"]
+    C --> J["Claim Rules Engine"]
+    J --> K{"Decision"}
+    K -->|Approved| L["Claim Approved"]
+    K -->|Manager Review| M["HMAC Signed Approval Link"]
+    M --> N["Manager"]
+    N --> O["Approval / Rejection"]
     O --> G
 ```
 
