@@ -66,7 +66,7 @@ For each question, write two or three sentences in your own words, with one real
 (Mod5)We use HMAC-SHA256 to secure approval links. A guarded SQL UPDATE ensures only the first manager decision is recorded.
 
 7.
-(Mod1)I track the actual prompt, response and total token counts using Gemini's usage_metadata. For my first test answer, the usage was [prompt tokens] input tokens, [response tokens] output tokens, [total tokens] total, and it took [seconds] seconds. These real usage values are sent to LangSmith to track the cost.
+(Mod1)I track the actual prompt, response and total token counts using Gemini usage_metadata. For my first test answer, the usage was 44 input tokens, 37 output tokens, 81 total tokens,and it took 1.47 seconds. These real usage values are sent to LangSmith to track the cost.
 
 (Mod6)The replay run cost ₹0 because it didn't call Gemini live. At paid pricing, the estimated total was $0.009, with a median recorded latency of 3.73 seconds per case.
 
