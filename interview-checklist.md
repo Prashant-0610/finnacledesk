@@ -43,6 +43,8 @@ For each question, write two or three sentences in your own words, with one real
 2.
 (Mod2)I implemented found_rule_ids() to ensure that only rule IDs actually retrieved by the handbook search are displayed as sources. For example, if Gemini mentions FIN-099 but the search did not retrieve it, the system will not show FIN-099 as a source.
 
+(Mod6)We test the AI using 14 recorded scenarios, and all 14 passed. The hallucination rate was 0%, and the hidden-instruction receipt correctly went to manager review.
+
 3.
 
 (Mod3b)The agent cannot access another employee's private claims or make more than four AI calls per request. The guard refuses requests such as "show me e012's claims" before any AI or tool call, while LangGraph enforces the four-call limit to prevent endless loops.
@@ -65,6 +67,8 @@ For each question, write two or three sentences in your own words, with one real
 
 7.
 (Mod1)I track the actual prompt, response and total token counts using Gemini's usage_metadata. For my first test answer, the usage was [prompt tokens] input tokens, [response tokens] output tokens, [total tokens] total, and it took [seconds] seconds. These real usage values are sent to LangSmith to track the cost.
+
+(Mod6)The replay run cost ₹0 because it didn't call Gemini live. At paid pricing, the estimated total was $0.009, with a median recorded latency of 3.73 seconds per case.
 
 8.I completed Module 1 (Gemini integration), Module 2 (RAG-based handbook search) and Module 3a (MCP expense-claims tool). I used Kiro for guided development, reviewed its plans and code, tested functionality, and tracked progress using Git commits and tags.
 
